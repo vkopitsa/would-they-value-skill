@@ -1,0 +1,10 @@
+{
+  "name": "would-they-value",
+  "version": "1.0.0",
+  "description": "Simulated value research: ask AI personas from the groups you name how much an idea is worth to them, and see which group values it most, which benefits matter, and a fair-price range (SSR method).",
+  "author": { "name": "Vladimir Kopitsa", "url": "https://github.com/vkopitsa" },
+  "homepage": "https://github.com/vkopitsa/would-they-value-skill",
+  "repository": "https://github.com/vkopitsa/would-they-value-skill",
+  "license": "MIT",
+  "keywords": ["value-research", "importance", "segments", "personas", "ssr"]
+}
