@@ -78,6 +78,18 @@ How important is it for remote workers to solve loneliness? Compare juniors and 
 - Scales: **value** (default), **importance** of a problem, **benefit importance**. Anchors are in [`references/anchor-sets.md`](skills/would-they-value/references/anchor-sets.md).
 - The price is hidden by default, so people judge the benefit, not the cost. For buying decisions, use would-they-buy.
 
+## Example
+
+[**How valuable is a shared family calendar app, and to whom?**](examples/family-calendar-app.md): a real run with new parents, students and retirees (3 personas each) and 4 features.
+
+| Group | Value (1–5) | Index | Top feature for this group |
+|---|---|---|---|
+| New parents | 3.06 | 52 | Events added from school and doctor emails |
+| Students | 2.85 | 46 | Reminders to the right person, shared list |
+| Retirees | 2.53 | 38 | "Arrived safely" check-in |
+
+What it found: the group order is only a lean (the ranges overlap), but each group values a **different feature**, and need strength drives value more than group membership. The check-in is last overall but first for retirees. Privacy (email reading, location) was the main barrier for 8 of 9 personas, with fixable answers: choose which senders to read, and share location only on tap. Each persona's top feature matched what it named in its separate value answer (9 of 9).
+
 ## How it works
 
 ```

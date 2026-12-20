@@ -110,6 +110,7 @@ A judge reads each fair-price answer and extracts the amount: one number, or the
 ### 3e. Sanity checks
 - Spot-check 3 responses: does the peak of the PMF match a plain reading of the text?
 - If a persona's two answers differ by more than 1.0, run a third answer and average all three. Mark the persona as "torn".
+- **Features mode consistency:** each persona's top-scoring item should match what it named as valuable in its value answer. In testing, 9 of 9 matched. If several do not match, check the item split in Stage 2 and the judge batch.
 
 ## Stage 4: Aggregation
 
