@@ -35,14 +35,15 @@ Ask the user these questions together (in one structured-question call if your a
 1. **Thing to value:** what it is, and what it does for the person. Leave the price out unless the user wants "value for money".
 2. **Groups:** the 2–5 groups of people to compare, for example "new parents, students, retirees". If the user names only one group, add a contrast group and say why.
 3. **What to measure:** value (default), importance of the problem, benefit importance (Features mode), and whether to add the fair-price question.
-4. **Price shown?** Default no. Without a price, people say how much the *benefit* matters. With a price, the answer becomes "value for money", which is closer to a buying decision (use `would-they-buy` for that).
+4. **Reference (optional):** the solution that people use today, or a known product. If the user names one, run it with the same personas. Then report how much more or less each group values the new thing than the reference. A relative result is more reliable than an absolute score, because synthetic respondents are less positive than real ones.
+5. **Price shown?** Default no. Without a price, people say how much the *benefit* matters. With a price, the answer becomes "value for money", which is closer to a buying decision (use `would-they-buy` for that).
 
 If the user is not there, take the most reasonable reading, state it at the top of the report, and continue.
 
 ## Stage 1: Personas per group
 
 For each group, build at least 4 personas (Quick: 3). Vary them **inside** the group, so the group score is not one stereotype:
-- **Demographics:** age, household income, location, occupation. The method reproduces age and income effects well. Do not rely on gender or ethnicity.
+- **Demographics:** age, household income, location, occupation. The method reproduces age and income effects well. Do not rely on gender, ethnicity or region. The paper found that the model did not reproduce those effects well.
 - **Context:** current situation, how they handle the need today, what it costs them now (time, money, stress).
 - **Need strength:** low / medium / high. Spread it inside each group, about 25 / 50 / 25.
 - **Skepticism:** low / medium / high.
@@ -55,7 +56,7 @@ Spawn one isolated sub-agent (for example the Task/Agent tool in Claude Code, or
 
 **Answer 1 prompt (value):**
 
-> You are [name], [age], [occupation], living in [location], household income [income]. [2–3 sentences: situation, how you handle this need today, what it costs you now.] You tend to be [skepticism] skeptical of new things.
+> You are taking part in a product research study. You are [name], [age], [occupation], living in [location], household income [income]. [2–3 sentences: situation, how you handle this need today, what it costs you now.] You tend to be [skepticism] skeptical of new things.
 >
 > You are shown this:
 > [Description of the thing. Price only if the user chose "value for money".]
@@ -79,6 +80,7 @@ Shuffle the order of the items for each persona, so position does not bias the a
 > […persona and thing, without a price…] If this were available, what would it be fair to pay for it, and why? Answer in 1–3 sentences, in your own words, as yourself. You may name an amount or a range. Do not use any tools.
 
 Rules:
+- **Images:** if the thing has an image and your sub-agents can see images, give the image to every respondent. In the paper, a text-only concept gave slightly worse results.
 - If a value answer contains a number or rating, discard it and run it again.
 - Store each answer as `{id, group, persona, answer, text}`.
 
@@ -111,18 +113,40 @@ A judge reads each fair-price answer and extracts the amount. Use one number, or
 - Spot-check 3 responses: does the peak of the PMF match a plain reading of the text?
 - If a persona's two answers differ by more than 1.0, run a third answer and average all three. Mark the persona as "torn".
 - **Features mode consistency:** each persona's top-scoring item should match what it named as valuable in its value answer. In testing, 9 of 9 matched. If several do not match, check the item split in Stage 2 and the judge batch.
+- **Anchor-set check:** compute the mean E of each anchor set over all responses. If one set differs from the mean of the other five by more than 0.2, note it in the report. Leave the set out only if its wording is clearly off the scale. In testing of would-they-buy, one anchor set scored about 0.2 lower, because its middle statement meant indifference, not the true middle.
+
+### 3f. Cross-check the group order with a direct rating (FLR)
+
+The paper also tested a second method. A "Likert rating expert" reads each free-text answer and gives one number from 1 to 5 (follow-up Likert rating, FLR). FLR gave less realistic distributions than SSR, but it sometimes ranked concepts better. Use FLR only to check the order of groups, and the order of items in Features mode.
+
+1. Spawn one more judge sub-agent for each batch of up to 12 texts. Give it the blinded texts from 3a and this prompt:
+
+> You are a Likert rating expert. For each response below, give the rating from 1 to 5 that the person would most likely choose. Use this scale.
+> - 1 = "[set A, statement 1]"
+> - 2 = "[set A, statement 2]"
+> - 3 = "[set A, statement 3]"
+> - 4 = "[set A, statement 4]"
+> - 5 = "[set A, statement 5]"
+>
+> Use only the text of the response. Output a table: response_id, rating.
+
+2. Average the FLR ratings for each group (and for each item in each group, in Features mode).
+3. Compare the order with the order of the SSR means. If the two orders agree, report the SSR result. If they disagree, call that gap "not reliable", and say that the two methods disagree.
+
+Never report the FLR numbers as the scores. The scores and the distributions come from SSR.
 
 ## Stage 4: Aggregation
 
 1. **Per response:** `E = Σ k · p_k`. **Per persona:** average its PMFs, then E.
 2. **Per group** (the headline):
    - Mean value score (1–5), the share at 4–5 ("high value") and at 1–2 ("low value").
-   - range: group mean ± 2·SE, where SE = SD of the persona E values / √n. With n < 5, use ± 2.5·SE and call it directional.
+   - Range: group mean ± 2·SE, where SE = SD of the persona E values / √n. With n < 5, use ± 2.5·SE and call it directional.
 3. **Compare groups:** sort the groups by mean. Call a gap between two groups **clear** only if their ranges do not overlap. Otherwise call it a **lean**.
 4. **Value index** (optional, for a simple bar): `(mean − 1) / 4 × 100`, so 1 → 0 and 5 → 100.
 5. **Inside each group:** check for camps. If at least 2 personas score ≥ 3.5 and at least 2 score ≤ 2.0, the group mean hides two camps. Report them, and say what separates them (often need strength).
 6. **Features mode:** for each group, rank the items by mean importance. Name the top item and any item that scores ≤ 2.0 for every group (candidates to drop).
-7. **Fair price:** per group, the median and the lowest to highest amount, and the share who said 0. Label it **exploratory**. Persona prices follow the anchors they know and are not market data.
+7. **Reference (if used):** for each group, report the difference between the new thing and the reference, persona by persona. Lead with this difference.
+8. **Fair price:** per group, the median and the lowest to highest amount, and the share who said 0. Label it **exploratory**. Persona prices follow the anchors they know and are not market data.
 
 How to read the value score:
 
@@ -135,12 +159,23 @@ How to read the value score:
 
 These cut-offs are a rule of thumb for this skill, not from the paper.
 
+## Optional: calibration with real data
+
+Use this section only if the user has real survey results for at least 1 past product or feature in the same category. A mean or a 1–5 distribution is enough.
+1. Run the past products with the same personas, as references.
+2. Change the temperature T in Stage 3c: `p_k ∝ p_k^(1/T)`. Try T = 0.7, 1.0 and 1.5.
+3. Keep the T that makes the simulated mean and spread closest to the real results.
+4. Use that T for the new thing, and say so in the report.
+
+Without real data, keep T = 1. The paper used T = 1, and it says that tuning T can improve the results.
+
 ## Stage 5: Report
 
 Use `references/report-template.md`. Lead with **the group comparison**: a table and a simple bar per group. Then:
 - What drives value, and what limits it, for each group, with 1–2 short quotes per group.
 - **fixable** limits (a missing option, a claim that needs proof, the wrong format) versus **fundamental** limits (no need, an existing solution works, budget).
 - Benefit ranking per group (Features mode) and fair-price ranges (if used).
+- The reference comparison (if used), the result of the FLR order check, and any anchor set that the anchor-set check flagged.
 - "When not to trust these results" and next steps.
 
 Respondents sometimes invent details that are not in their persona. Do not report themes that rest only on invented details.
@@ -154,15 +189,17 @@ Respondents sometimes invent details that are not in their persona. Do not repor
 - Say clearly that this is a simulated estimate for comparing groups and ideas, not a measurement.
 
 **Never**
-- Ask a respondent for a numeric rating, or let the judge pick a single score.
+- Ask a respondent for a numeric rating, or use a single-number rating as the result. The FLR number in 3f only checks the order.
 - Present fair-price numbers as real willingness to pay.
-- Present gender or ethnicity differences as findings.
+- Present gender, ethnicity or region differences as findings.
 - Rank groups as "clearly" different when their ranges overlap.
 
 **Weak spots (say so in the report when relevant):**
 - niche or specialist groups
 - very new kinds of products
 - value that depends on physical experience
-- cultural nuance Personas spread more than real people.
+- cultural nuance
 
-**Cost:** each answer is a sub-agent. Full mode with 3 groups is 3 × 4 × 2 = 24 respondents, plus judges. Tell the user before going above about 40.
+Personas spread more than real people.
+
+**Cost:** each answer is a sub-agent. Full mode with 3 groups is 3 × 4 × 2 = 24 respondents, plus judges (SSR and FLR). Tell the user before going above about 40.

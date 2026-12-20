@@ -99,9 +99,12 @@ What it found: the group order is only a lean, because the ranges overlap. But e
                       text, never a number. Two answers each, different wording.
 3. Rating             A blind judge (no group or persona details) rates each answer
                       against 5 anchor statements in 6 anchor sets.
-4. Scores             Each set becomes a probability over 1–5; the 6 are averaged.
+4. Scores             Each set becomes a probability over 1–5. The 6 are averaged.
                       Group mean, range, camps inside the group, benefit ranks.
-5. Report             Group comparison first, then why, fixable vs fundamental
+5. Checks             A second judge gives a direct 1–5 rating (FLR) to check the
+                      group order. Each anchor set is checked against the others.
+                      Optional: a reference (today's solution) as a baseline.
+6. Report             Group comparison first, then why, fixable vs fundamental
                       limits, quotes, and "when not to trust these results".
 ```
 

@@ -40,6 +40,14 @@ Not market data: persona prices follow familiar reference prices.
 | ID | Group | Age | Income | Location | Need strength | Skepticism | Torn? |
 |---|---|---|---|---|---|---|---|
 
+## Quality checks
+| Check | Result |
+|---|---|
+| Reference: new thing minus reference, per persona | [mean d (range), direction, e.g. "+0.4, 4 of 5 higher"] |
+| FLR order check (direct 1–5 rating) | [agrees with SSR / disagrees: list the comparisons that are not reliable] |
+| Anchor-set check (set means) | [all sets within 0.2 / set X differs by x.xx] |
+| Calibration | [T = 1 (no real data) / T = x, from real results for ...] |
+
 ## 7. When not to trust these results
 [small groups, niche or specialist groups, physical-experience value, cultural nuance, personas spread more than real people]
 
