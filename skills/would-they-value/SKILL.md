@@ -1,6 +1,6 @@
 ---
 name: would-they-value
-description: Simulated value research. Asks AI personas from the groups you name how much a product, feature, service or idea is worth to them, and shows how much each group values it, which benefits matter most, and an optional fair-price range. Uses the Semantic Similarity Rating (SSR) method with isolated sub-agents. Use for "how valuable is this to parents vs students?", "which features matter most to whom?", or "is this problem important enough?". No code, embeddings or external libraries needed.
+description: Simulated value research. AI personas from the groups you name say how much a product, feature, service or idea is worth to them. The skill shows how much each group values it, which benefits matter most, and an optional fair-price range. It uses the Semantic Similarity Rating (SSR) method. Use it for "how valuable is this to parents vs students?", "which features matter most to whom?", or "is this problem important enough?". It needs no code, embeddings or external libraries.
 license: MIT
 ---
 
@@ -42,7 +42,7 @@ If the user is not there, take the most reasonable reading, state it at the top 
 ## Stage 1: Personas per group
 
 For each group, build at least 4 personas (Quick: 3). Vary them **inside** the group, so the group score is not one stereotype:
-- **Demographics:** age, household income, location, occupation. Age and income are reproduced well. Do not rely on gender or ethnicity.
+- **Demographics:** age, household income, location, occupation. The method reproduces age and income effects well. Do not rely on gender or ethnicity.
 - **Context:** current situation, how they handle the need today, what it costs them now (time, money, stress).
 - **Need strength:** low / medium / high. Spread it inside each group, about 25 / 50 / 25.
 - **Skepticism:** low / medium / high.
@@ -70,7 +70,7 @@ Spawn one isolated sub-agent (for example the Task/Agent tool in Claude Code, or
 
 **Features mode:** one sub-agent per persona × answer, listing all items:
 
-> […persona and thing…] Here are some things it does: (A) [benefit], (B) [benefit], (C) [benefit] … For each one, say in one or two sentences how much it would matter to you and why. Label each part with its letter. No numbers, scores or rankings. Do not open with a filler word such as "Honestly". Do not use any tools.
+> […persona and thing…] Here are some things it does. (A) [benefit]. (B) [benefit]. (C) [benefit]. For each one, say in one or two sentences how much it would matter to you and why. Label each part with its letter. No numbers, scores or rankings. Do not open with a filler word such as "Honestly". Do not use any tools.
 
 Shuffle the order of the items for each persona, so position does not bias the answers. Split each answer into one text per item before Stage 3.
 
@@ -86,13 +86,13 @@ Rules:
 
 ### 3a. Prepare
 - Shuffle all value or importance texts, across groups, and give them neutral IDs (R01 …).
-- Remove group and persona details. Mask words in the text that reveal the group only when they are not part of the reason (for example "as a student" → keep, because the reason matters; a name → mask).
+- Remove group and persona details. Mask words that reveal the group only when they are not part of the reason. For example, keep "as a student", because the reason matters, but mask a name.
 - Remove stock openers ("Honestly,", "To be honest,"). Keep the original text for the report quotes.
 
 ### 3b. Judge
 Spawn a judge sub-agent for each batch of up to 12 texts. Give it the texts and all 6 anchor sets of the scale from `references/anchor-sets.md`.
 
-> For each response below, rate how semantically similar it is to EACH anchor statement in EACH anchor set, on a 0.00–1.00 scale. 1.00 means the response expresses the same stance; 0.00 means it is unrelated or opposite. Rate each anchor on its own merits. Do not decide a "score" for the response first, and do not make the ratings in one set add up to anything. Output a table: response_id, set_id, sim_1, sim_2, sim_3, sim_4, sim_5.
+> For each response below, rate how semantically similar it is to EACH anchor statement in EACH anchor set, on a 0.00–1.00 scale. 1.00 means the response expresses the same stance. 0.00 means it is unrelated or opposite. Rate each anchor on its own merits. Do not decide a "score" for the response first, and do not make the ratings in one set add up to anything. Output a table: response_id, set_id, sim_1, sim_2, sim_3, sim_4, sim_5.
 
 In Features mode, each item-text is one response.
 
@@ -105,7 +105,7 @@ For each response and each anchor set, with similarities s₁…s₅:
 Do the arithmetic with a shell or calculator tool if one is available, using no extra packages. Otherwise, work one response at a time and check that each PMF sums to 1.00.
 
 ### 3d. Fair-price extraction (if used)
-A judge reads each fair-price answer and extracts the amount: one number, or the middle of a range, in one currency and per period ("per month", "one-time"). If the answer gives no amount ("I wouldn't pay anything"), record 0. If the answer is unclear, record "none" and leave it out of the numbers.
+A judge reads each fair-price answer and extracts the amount. Use one number, or the middle of a range, in one currency and per period ("per month", "one-time"). If the answer gives no amount ("I wouldn't pay anything"), record 0. If the answer is unclear, record "none" and leave it out of the numbers.
 
 ### 3e. Sanity checks
 - Spot-check 3 responses: does the peak of the PMF match a plain reading of the text?
@@ -116,7 +116,7 @@ A judge reads each fair-price answer and extracts the amount: one number, or the
 
 1. **Per response:** `E = Σ k · p_k`. **Per persona:** average its PMFs, then E.
 2. **Per group** (the headline):
-   - mean value score (1–5), the share at 4–5 ("high value") and at 1–2 ("low value");
+   - Mean value score (1–5), the share at 4–5 ("high value") and at 1–2 ("low value").
    - range: group mean ± 2·SE, where SE = SD of the persona E values / √n. With n < 5, use ± 2.5·SE and call it directional.
 3. **Compare groups:** sort the groups by mean. Call a gap between two groups **clear** only if their ranges do not overlap. Otherwise call it a **lean**.
 4. **Value index** (optional, for a simple bar): `(mean − 1) / 4 × 100`, so 1 → 0 and 5 → 100.
@@ -138,9 +138,9 @@ These cut-offs are a rule of thumb for this skill, not from the paper.
 ## Stage 5: Report
 
 Use `references/report-template.md`. Lead with **the group comparison**: a table and a simple bar per group. Then:
-- what drives value, and what limits it, for each group, with 1–2 short quotes per group;
-- **fixable** limits (a missing option, a claim that needs proof, the wrong format) versus **fundamental** ones (no need, an existing solution works, budget);
-- benefit ranking per group (Features mode) and fair-price ranges (if used);
+- What drives value, and what limits it, for each group, with 1–2 short quotes per group.
+- **fixable** limits (a missing option, a claim that needs proof, the wrong format) versus **fundamental** limits (no need, an existing solution works, budget).
+- Benefit ranking per group (Features mode) and fair-price ranges (if used).
 - "When not to trust these results" and next steps.
 
 Respondents sometimes invent details that are not in their persona. Do not report themes that rest only on invented details.
@@ -159,6 +159,10 @@ Respondents sometimes invent details that are not in their persona. Do not repor
 - Present gender or ethnicity differences as findings.
 - Rank groups as "clearly" different when their ranges overlap.
 
-**Weak spots (say so in the report when relevant):** niche or specialist groups, very new kinds of products, value that depends on physical experience, and cultural nuance. Personas spread more than real people.
+**Weak spots (say so in the report when relevant):**
+- niche or specialist groups
+- very new kinds of products
+- value that depends on physical experience
+- cultural nuance Personas spread more than real people.
 
 **Cost:** each answer is a sub-agent. Full mode with 3 groups is 3 × 4 × 2 = 24 respondents, plus judges. Tell the user before going above about 40.

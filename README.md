@@ -1,6 +1,6 @@
 # would-they-value
 
-**Simulated value research for your AI agent.** Describe an idea, product or feature and name the groups of people you care about. The agent asks AI personas from each group how much it would matter to them, and shows **which group values it most**, **which benefits matter to whom**, and an optional **fair-price range**.
+**Simulated value research for your AI agent.** Describe an idea, product or feature and name the groups of people you care about. The agent asks AI personas from each group how much it would matter to them. It shows **which group values it most**, **which benefits matter to whom**, and an optional **fair-price range**.
 
 It follows the Semantic Similarity Rating (SSR) method from [Maier et al., 2025](https://arxiv.org/abs/2510.08338), adapted so that it runs with agents only. No code, embeddings, API keys or Python packages.
 
@@ -80,7 +80,7 @@ How important is it for remote workers to solve loneliness? Compare juniors and 
 
 ## Example
 
-[**How valuable is a shared family calendar app, and to whom?**](examples/family-calendar-app.md): a real run with new parents, students and retirees (3 personas each) and 4 features.
+[**Family calendar app: who values it?**](examples/family-calendar-app.md) A real run with new parents, students and retirees (3 personas each) and 4 features.
 
 | Group | Value (1–5) | Index | Top feature for this group |
 |---|---|---|---|
@@ -88,7 +88,7 @@ How important is it for remote workers to solve loneliness? Compare juniors and 
 | Students | 2.85 | 46 | Reminders to the right person, shared list |
 | Retirees | 2.53 | 38 | "Arrived safely" check-in |
 
-What it found: the group order is only a lean (the ranges overlap), but each group values a **different feature**, and need strength drives value more than group membership. The check-in is last overall but first for retirees. Privacy (email reading, location) was the main barrier for 8 of 9 personas, with fixable answers: choose which senders to read, and share location only on tap. Each persona's top feature matched what it named in its separate value answer (9 of 9).
+What it found: the group order is only a lean, because the ranges overlap. But each group values a **different feature**, and need strength drives value more than group membership. The check-in is last overall but first for retirees. Privacy (email reading, location) was the main barrier for 8 of 9 personas. Both parts have fixes: choose which senders to read, and share location only on tap. Each persona's top feature matched what it named in its separate value answer (9 of 9).
 
 ## How it works
 
@@ -107,7 +107,7 @@ What it found: the group order is only a lean (the ranges overlap), but each gro
 
 ## Limits
 
-- Simulated respondents are not real people; synthetic answers spread more than real ones.
+- Simulated respondents are not real people. Synthetic answers spread more than real ones.
 - Weak for niche or specialist groups, very new kinds of products, value that depends on physical experience, and cultural nuance.
 - Age and income effects are reproduced well. Gender and ethnicity effects are not, so the skill does not report them.
 - Fair-price numbers are not willingness-to-pay data.

@@ -2,7 +2,7 @@
 
 Use **all 6 sets** of the chosen scale in Stage 3, then average the per-set PMFs.
 
-Rules for every set: 5 short, first-person, generic statements; point 1 = clear "no value", 3 = the true middle (some value, with conditions), 5 = clear "high value". Do not mention the product. The sets differ in wording, not in meaning.
+Rules for every set: 5 short, first-person, generic statements. Point 1 = clear "no value", 3 = the true middle (some value, with conditions), 5 = clear "high value". Do not mention the product. The sets differ in wording, not in meaning.
 
 ---
 

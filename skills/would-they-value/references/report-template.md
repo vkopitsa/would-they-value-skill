@@ -5,7 +5,7 @@
 ## 1. Summary
 - **Question:** [how much is it worth, and to whom]
 - **Scale:** [value / importance / benefit importance]. Price shown: [yes/no]
-- **Headline:** [Group X values it most (mean x.xx, "high value"); Group Y least (x.xx)]. Gap: [clear / lean]
+- **Headline:** [Group X values it most (mean x.xx, "high value"), Group Y least (x.xx)]. Gap: [clear / lean]
 - **Assumptions:** [defaults used in Stage 0]
 
 ## 2. Value by group
@@ -41,10 +41,10 @@ Not market data: persona prices follow familiar reference prices.
 |---|---|---|---|---|---|---|---|
 
 ## 7. When not to trust these results
-[small groups; niche or specialist groups; physical-experience value; cultural nuance; personas spread more than real people]
+[small groups, niche or specialist groups, physical-experience value, cultural nuance, personas spread more than real people]
 
 ## 8. Next steps
-[e.g. interview 5 people from the top group; drop the lowest-ranked benefit; test the fixable limit]
+[e.g. interview 5 people from the top group, drop the lowest-ranked benefit, test the fixable limit]
 
 ## Appendix: raw answers
 | Resp | Group | Persona | Answer | Text | PMF [1..5] | E |
